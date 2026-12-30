@@ -1,208 +1,386 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-  <title>SangHoon Han</title>
-
-  <meta name="author" content="SangHoon Han">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="icon" href="images/Icon_SH.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <title>SangHoon Han | Visual Computing Lab, SKKU</title>
+  <meta name="author" content="SangHoon Han">
+  <meta name="description" content="SangHoon Han studies 3D Gaussian splatting and surface reconstruction at Sungkyunkwan University. Research, publications, projects and contact information.">
+  <link rel="canonical" href="https://hsh200315.github.io/">
+  <meta property="og:title" content="SangHoon Han | Visual Computing Lab, SKKU">
+  <meta property="og:description" content="3D Gaussian splatting, surface reconstruction and 3D scene segmentation at Sungkyunkwan University.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://hsh200315.github.io/">
+  <meta property="og:image" content="https://hsh200315.github.io/images/sanghoon.jpg">
+  <link rel="icon" type="image/x-icon" href="images/Icon_SH.ico">
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    const root = document.documentElement;
+    const requested = new URLSearchParams(location.search).get('lang');
+    try {
+      root.lang = (requested || localStorage.getItem('language')) === 'ko' ? 'ko' : 'en';
+      root.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      root.lang = requested === 'ko' ? 'ko' : 'en';
+    }
+    root.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="stylesheet.css?v=20261230">
+  <script defer src="site.js?v=20261230"></script>
 </head>
-
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11.2 11.2 0 0 0-3.5 21.84c.56.1.76-.24.76-.54v-2.08c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.16 1.71 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.42.11-2.97 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.11 2.97.72.79 1.15 1.8 1.15 3.03 0 4.31-2.62 5.25-5.12 5.54.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zm7 0v6h6M9 12h6m-6 4h5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
 
-  <table class="main-container">
-    <tbody>
-      <tr>
-        <td>
-
-          <!-- ==================== Profile ==================== -->
-          <table class="profile-table">
-            <tbody>
-              <tr>
-
-                <td class="profile-text">
-                  <p class="name">
-                    SangHoon Han
-                  </p>
-
-                  <p class="intro">
-                    I am an integrated M.S.-Ph.D. student at the
-                    <a href="https://sites.google.com/site/vclabskku/intro?authuser=0">
-                      Visual Computing Lab (VCLab)
-                    </a>
-                    at Sungkyunkwan University, supervised by Prof.
-                    <a href="https://sites.google.com/site/jaepilheo">
-                      Jae-Pil Heo
-                    </a>.
-                    <br><br>
-
-                    I received my Bachelor's degree from Sungkyunkwan University.
-                    My research focuses on
-                    <strong>Gaussian Splatting</strong> and
-                    <strong>Surface Reconstruction</strong>.
-                  </p>
-
-                  <p class="links">
-                    <a href="mailto:hsh200315@g.skku.edu">Email</a>
-                    <span> / </span>
-                    <a href="https://github.com/hsh200315/">GitHub</a>
-                  </p>
-                </td>
-
-                <td class="profile-image-cell">
-                  <img
-                    src="images/sanghoon.jpg"
-                    alt="SangHoon Han"
-                    class="profile-image">
-                </td>
-
-              </tr>
-            </tbody>
-          </table>
-
-
-          <!-- ==================== Publications ==================== -->
-          <section class="section">
-            <h2>Publications</h2>
-
-            <div class="empty-publication">
-              Publications will be updated here.
+  <a class="skip" href="#about"><span lang="en">Skip to content</span><span lang="ko">본문으로 건너뛰기</span></a>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <header class="profile panel">
+        <div class="portrait-row">
+          <img class="portrait" src="images/sanghoon.jpg" width="354" height="472" alt="SangHoon Han">
+          <div class="tools interactive">
+            <div class="switch" role="group" aria-label="Language / 언어">
+              <button type="button" data-language="en" aria-label="English">EN</button>
+              <button type="button" data-language="ko" aria-label="한국어">KO</button>
             </div>
+            <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+          </div>
+        </div>
+        <p class="eyebrow">3D Vision Research</p>
+        <div class="name">
+          <span class="badge"><span lang="en">한상훈</span><span lang="ko">SangHoon Han</span></span>
+          <h1><span lang="en">SangHoon Han</span><span lang="ko">한상훈</span></h1>
+        </div>
+        <p class="summary"><span lang="en">Integrated M.S.–Ph.D. student in Artificial Intelligence at Sungkyunkwan University.</span><span lang="ko">성균관대학교 인공지능학과 석박사통합과정에 재학 중입니다.</span></p>
+        <ul class="tags">
+          <li>3D Gaussian Splatting</li>
+          <li>Surface Reconstruction</li>
+          <li>3D Segmentation</li>
+        </ul>
+        <div class="links">
+          <a href="mailto:hsh200315@g.skku.edu" title="hsh200315@g.skku.edu"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span lang="en">Email</span><span lang="ko">이메일</span></a>
+          <a href="https://github.com/hsh200315/"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+          <a href="https://sites.google.com/site/vclabskku/"><svg class="icon" aria-hidden="true"><use href="#i-lab"></use></svg>VCLab</a>
+        </div>
+        <div class="counts">
+          <a href="#publications"><span lang="en">Pubs</span><span lang="ko">논문</span><strong id="pub-count">01</strong></a>
+          <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span><strong id="project-count">06</strong></a>
+        </div>
+      </header>
+      <nav class="panel" aria-label="Sections">
+        <a href="#about" aria-current="location"><span class="number">01</span><span lang="en"><span class="wide">About</span><span class="short">About</span></span><span lang="ko">소개</span></a>
+        <a href="#education"><span class="number">02</span><span lang="en"><span class="wide">Education</span><span class="short">Edu</span></span><span lang="ko">학력</span></a>
+        <a href="#publications"><span class="number">03</span><span lang="en"><span class="wide">Publications</span><span class="short">Pubs</span></span><span lang="ko">논문</span></a>
+        <a href="#experience"><span class="number">04</span><span lang="en"><span class="wide">Experience</span><span class="short">Exp</span></span><span lang="ko">경력</span></a>
+        <a href="#honors"><span class="number">05</span><span lang="en"><span class="wide">Honors</span><span class="short">Honors</span></span><span lang="ko">수상</span></a>
+      </nav>
+    </aside>
 
-            <!--
-            <div class="publication">
-              ...
+    <main class="panel">
+      <section id="about" aria-label="About">
+        <div class="intro">
+          <div lang="en">
+            <p>Hi, I’m <strong>SangHoon Han</strong>. I’m pursuing an integrated M.S.–Ph.D. in <strong>Artificial Intelligence</strong> at <a href="https://www.skku.edu/eng/">Sungkyunkwan University</a> in South Korea.</p>
+            <p>I work with <a href="https://sites.google.com/site/jaepilheo">Prof. Jae-Pil Heo</a> in the <a href="https://sites.google.com/site/vclabskku/">Visual Computing Lab (VCLab)</a>. My research focuses on how to reconstruct 3D surfaces from images and distinguish individual objects in a scene.</p>
+            <p>In our recent work, <a href="#group-splat">Group-Splat</a>, we study how to keep an object’s identity consistent across different views of a 3D scene.</p>
+          </div>
+          <div lang="ko">
+            <p>안녕하세요. <a href="https://www.skku.edu/skku/">성균관대학교</a> <strong>인공지능학과</strong> 석박사통합과정에 재학 중인 <strong>한상훈</strong>입니다.</p>
+            <p><a href="https://sites.google.com/site/vclabskku/">Visual Computing Lab (VCLab)</a>에서 <a href="https://sites.google.com/site/jaepilheo">허재필 교수님</a>의 지도를 받으며, 여러 시점의 이미지로 3차원 표면을 복원하고 장면 속 개별 물체를 구분하는 방법을 연구합니다.</p>
+            <p>최근 참여한 <a href="#group-splat">Group-Splat</a>에서는 관찰하는 시점이 달라져도 같은 물체를 일관되게 식별하는 방법을 연구했습니다.</p>
+          </div>
+        </div>
+        <h2><span lang="en">Research Interests</span><span lang="ko">연구 관심 분야</span></h2>
+        <ul class="interests">
+          <li><span lang="en">3D Gaussian Splatting</span><span lang="ko">3D 가우시안 스플래팅</span></li>
+          <li><span lang="en">Surface Reconstruction</span><span lang="ko">3차원 표면 복원</span></li>
+          <li><span lang="en">3D Instance Segmentation</span><span lang="ko">3차원 인스턴스 분할</span></li>
+        </ul>
+      </section>
+
+      <section id="news">
+        <p class="eyebrow">Latest</p>
+        <h2><span lang="en">News</span><span lang="ko">소식</span></h2>
+        <ul class="news">
+          <li>
+            <time class="badge" datetime="2026-12-24"><span lang="en">Dec. 2026</span><span lang="ko">2026. 12.</span></time>
+            <p><span lang="en">Our <a href="https://arxiv.org/abs/2612.41358">Group-Splat preprint</a> is now available on arXiv.</span><span lang="ko"><a href="https://arxiv.org/abs/2612.41358">Group-Splat 논문</a>을 arXiv에 공개했습니다.</span></p>
+          </li>
+          <li>
+            <time class="badge" datetime="2026-11"><span lang="en">Nov. 2026</span><span lang="ko">2026. 11.</span></time>
+            <p><span lang="en">Our paper <a href="#group-splat">Group-Splat</a> was accepted to <strong>AAAI 2027</strong>.</span><span lang="ko"><a href="#group-splat">Group-Splat</a> 논문이 <strong>AAAI 2027</strong>에 채택되었습니다.</span></p>
+          </li>
+          <li>
+            <time class="badge" datetime="2026-03"><span lang="en">Mar. 2026</span><span lang="ko">2026. 03.</span></time>
+            <p><span lang="en">I started my integrated M.S.–Ph.D. at Sungkyunkwan University.</span><span lang="ko">성균관대학교 인공지능학과 석박사통합과정을 시작했습니다.</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <p class="eyebrow">Selected Work</p>
+        <div class="section-line">
+          <h2 id="project-title"><span lang="en">Featured Projects</span><span lang="ko">주요 프로젝트</span></h2>
+          <div class="switch filters interactive" role="group" aria-label="Projects">
+            <button type="button" aria-pressed="true" data-filter="featured"><span lang="en">Featured</span><span lang="ko">주요</span></button>
+            <button type="button" aria-pressed="false" data-filter="all"><span lang="en">All</span><span lang="ko">전체</span></button>
+          </div>
+        </div>
+        <div class="gallery">
+          <article class="project" data-project>
+            <div class="cover">
+              <img src="images/group-splat.png" alt="" loading="lazy">
+              <div class="ribbon"><span>Research</span><span>AAAI 2027</span></div>
+              <div class="cover-title">
+                <span>Group-Splat</span>
+                <h3>Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation</h3>
+              </div>
             </div>
-            -->
-          </section>
-
-
-          <!-- ==================== Education ==================== -->
-          <section class="section">
-            <h2>Education</h2>
-
-            <div class="education-item">
-              <div class="education-title">
-                Sungkyunkwan University (SKKU)
-              </div>
-
-              <div class="education-detail">
-                Integrated M.S.-Ph.D. in Artificial Intelligence
-              </div>
-
-              <div class="education-detail">
-                Advisor: Prof. Jae-Pil Heo
-              </div>
-
-              <div class="education-date">
-                Mar. 2026 – Present
+            <p><span lang="en">We group 3D Gaussians so that an object keeps the same label across views, even when the 2D labels disagree.</span><span lang="ko">시점에 따라 2D 레이블이 달라져도 같은 물체를 일관되게 분할할 수 있도록 3D 가우시안을 그룹화합니다.</span></p>
+            <button type="button" class="show interactive" data-dialog="groupsplat" aria-haspopup="dialog"><span lang="en">Open project details</span><span lang="ko">프로젝트 자세히 보기</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          </article>
+          <article class="project" data-project>
+            <div class="cover">
+              <img src="images/skkuthon.svg" alt="" loading="lazy">
+              <div class="ribbon"><span>Application</span><span>SKKUTHON 2023</span></div>
+              <div class="cover-title">
+                <span>Grand Prize</span>
+                <h3><span lang="en">Accessible Food Delivery for People with Visual Impairments</span><span lang="ko">시각장애인을 위한 배달 주문 앱</span></h3>
               </div>
             </div>
+            <p><span lang="en">Our team built a high-contrast ordering app with voice input, spoken feedback and one-line summaries of restaurant reviews.</span><span lang="ko">고대비 화면과 음성 입출력, 가게 리뷰 한 줄 요약을 지원하는 배달 주문 앱을 개발했습니다.</span></p>
+            <button type="button" class="show interactive" data-dialog="skkuthon" aria-haspopup="dialog"><span lang="en">Open project details</span><span lang="ko">프로젝트 자세히 보기</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          </article>
+        </div>
+        <ul id="other-projects" class="timeline extra">
+          <li data-project>
+            <p class="date"><span lang="en">Sep. – Nov. 2025</span><span lang="ko">2025. 09. – 11.</span></p>
+            <div><h3><span lang="en">ETRI collaboration</span><span lang="ko">한국전자통신연구원(ETRI) 공동 과제</span></h3><p><span lang="en">Project participant, Visual Computing Lab</span><span lang="ko">Visual Computing Lab 연구 과제 참여</span></p></div>
+          </li>
+          <li data-project>
+            <p class="date"><span lang="en">Mar. – Aug. 2025</span><span lang="ko">2025. 03. – 08.</span></p>
+            <div><h3><span lang="en">Hyundai Glovis collaboration</span><span lang="ko">현대글로비스 공동 과제</span></h3><p><span lang="en">Project participant, Visual Computing Lab</span><span lang="ko">Visual Computing Lab 연구 과제 참여</span></p></div>
+          </li>
+          <li data-project>
+            <p class="date"><span lang="en">Apr. – Dec. 2024</span><span lang="ko">2024. 04. – 12.</span></p>
+            <div><h3><span lang="en">Welding robot activity recognition</span><span lang="ko">용접 로봇 작업 인식</span></h3><p><span lang="en">I led a team that developed a deep learning algorithm to identify what a welding robot was doing from video.</span><span lang="ko">산학협력 프로젝트 팀장으로 영상에서 용접 로봇의 작업을 판별하는 딥러닝 알고리즘을 개발했습니다.</span></p></div>
+          </li>
+          <li data-project>
+            <p class="date"><span lang="en">Sep. 2023 – Mar. 2024</span><span lang="ko">2023. 09. – 2024. 03.</span></p>
+            <div><h3><span lang="en">ChaCha · SPARK</span><span lang="ko">차차 · SPARK</span></h3><p><span lang="en">I developed the front end of an app for creating character personalities and chatting with them.</span><span lang="ko">캐릭터의 인격을 만들고 대화할 수 있는 앱의 프론트엔드를 개발했습니다.</span></p></div>
+          </li>
+        </ul>
+      </section>
 
-            <div class="education-item">
-              <div class="education-title">
-                Sungkyunkwan University (SKKU)
-              </div>
-
-              <div class="education-detail">
-                B.S. in Computer Science and Engineering
-              </div>
-
-              <div class="education-date">
-                Mar. 2020 – Feb. 2026
-              </div>
+      <section id="education">
+        <p class="eyebrow">Background</p>
+        <h2><span lang="en">Education</span><span lang="ko">학력</span></h2>
+        <ul class="timeline">
+          <li>
+            <p class="date"><span lang="en">Mar. 2026</span><span lang="ko">2026. 03.</span> <span class="present"><span lang="en">Present</span><span lang="ko">현재</span></span></p>
+            <div>
+              <h3><a href="https://www.skku.edu/eng/"><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></a></h3>
+              <p><em><span lang="en">Integrated M.S.–Ph.D. in Artificial Intelligence</span><span lang="ko">인공지능학과 석박사통합과정</span></em></p>
+              <p><span lang="en">Advised by</span><span lang="ko">지도교수</span> <a href="https://sites.google.com/site/jaepilheo"><span lang="en">Prof. Jae-Pil Heo</span><span lang="ko">허재필 교수</span></a></p>
             </div>
-          </section>
-
-
-          <!-- ==================== Honors & Awards ==================== -->
-          <section class="section awards-section">
-            <h2>Honors & Awards</h2>
-
-            <div class="award-list">
-
-              <div class="award-row">
-                <span class="award-dot"></span>
-
-                <div class="award-content">
-                  <span class="award-title">
-                    Graduate Excellence Scholarship
-                  </span>
-                  <span class="award-note">
-                    Highest Honors
-                  </span>
-                </div>
-
-                <span class="award-date">
-                  2026 – 2028
-                </span>
-              </div>
-
-
-              <div class="award-row">
-                <span class="award-dot"></span>
-
-                <div class="award-content">
-                  <span class="award-title">
-                    Graduated with Honors
-                  </span>
-                  <span class="award-note">
-                    Sungkyunkwan University
-                  </span>
-                </div>
-
-                <span class="award-date">
-                  Feb. 2026
-                </span>
-              </div>
-
-
-              <div class="award-row">
-                <span class="award-dot"></span>
-
-                <div class="award-content">
-                  <span class="award-title">
-                    Dean's List
-                  </span>
-                  <span class="award-note">
-                    Sungkyunkwan University
-                  </span>
-                </div>
-
-                <span class="award-date">
-                  Fall 2024, Spring 2025
-                </span>
-              </div>
-
-
-              <div class="award-row">
-                <span class="award-dot"></span>
-
-                <div class="award-content">
-                  <span class="award-title">
-                    Academic Excellence Scholarship
-                  </span>
-                  <span class="award-note">
-                    Sungkyunkwan University
-                  </span>
-                </div>
-
-                <span class="award-date">
-                  Fall 2024, Spring 2025
-                </span>
-              </div>
-
+          </li>
+          <li>
+            <p class="date"><span lang="en">Mar. 2020 – Feb. 2026</span><span lang="ko">2020. 03. – 2026. 02.</span></p>
+            <div>
+              <h3><a href="https://www.skku.edu/eng/"><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></a></h3>
+              <p><em><span lang="en">B.S. in Computer Science and Engineering</span><span lang="ko">소프트웨어학과 학사</span></em></p>
+              <p><span lang="en">Graduated with honors</span><span lang="ko">성균 우등 졸업</span></p>
             </div>
-          </section>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          </li>
+        </ul>
+      </section>
 
+      <section id="publications">
+        <p class="eyebrow">Research Output</p>
+        <h2><span lang="en">Publications</span><span lang="ko">논문</span></h2>
+        <article class="publication" id="group-splat">
+          <span class="badge">Group-Splat</span>
+          <h3><a href="https://arxiv.org/abs/2612.41358">Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation</a></h3>
+          <p class="authors"><a href="https://www.gilhanpark.me/en">Gilhan Park</a>, <a href="https://vanmeruso.github.io/">Tae-Young Kim</a>, <a href="https://leesb7426.github.io/">SuBeen Lee</a>, <strong>Sanghoon Han</strong>, <a href="https://sites.google.com/site/jaepilheo">Jae-Pil Heo</a></p>
+          <p><em>AAAI Conference on Artificial Intelligence</em> <strong>(AAAI 2027)</strong> · <span lang="en">Accepted</span><span lang="ko">채택</span></p>
+          <div class="links resources">
+            <a href="https://arxiv.org/abs/2612.41358"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.41358"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>PDF</a>
+            <a href="https://github.com/GilhanPark/AAAI2027_Group_Splat"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+            <a href="https://youtu.be/GBLGTg3MNr0"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg><span lang="en">Video Demo</span><span lang="ko">데모 영상</span></a>
+          </div>
+          <details>
+            <summary>BibTeX</summary>
+            <pre>@inproceedings{park2027groupsplat,
+  title = {{Group-Splat}: Ray-Consistently Quantized Gaussian Features for {3D} Scene Segmentation},
+  author = {Park, Gilhan and Kim, Tae-Young and Lee, SuBeen and Han, Sanghoon and Heo, Jae-Pil},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  url = {https://arxiv.org/abs/2612.41358}
+}</pre>
+          </details>
+        </article>
+      </section>
+
+      <section id="experience">
+        <p class="eyebrow">Practice</p>
+        <h2><span lang="en">Experience</span><span lang="ko">경력 및 활동</span></h2>
+        <ul class="timeline">
+          <li>
+            <p class="date"><span lang="en">Mar. 2026</span><span lang="ko">2026. 03.</span> <span class="present"><span lang="en">Present</span><span lang="ko">현재</span></span></p>
+            <div>
+              <h3><a href="https://sites.google.com/site/vclabskku/">Visual Computing Lab, SKKU</a></h3>
+              <p><span lang="en">Graduate researcher · 3D Gaussian splatting and surface reconstruction</span><span lang="ko">석박사통합과정 연구원 · 3D 가우시안 스플래팅 및 표면 복원</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Mar. 2025 – Feb. 2026</span><span lang="ko">2025. 03. – 2026. 02.</span></p>
+            <div>
+              <h3><a href="https://sites.google.com/site/vclabskku/">Visual Computing Lab, SKKU</a></h3>
+              <p><span lang="en">Undergraduate researcher</span><span lang="ko">학부연구생</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Dec. 2024 – Feb. 2025</span><span lang="ko">2024. 12. – 2025. 02.</span></p>
+            <div>
+              <h3><span lang="en">CROIS</span><span lang="ko">㈜크로이스</span></h3>
+              <p><span lang="en">Intern</span><span lang="ko">현장실습</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Sep. 2024 – Mar. 2025</span><span lang="ko">2024. 09. – 2025. 03.</span></p>
+            <div>
+              <h3><span lang="en">Department of Computer Science and Engineering, SKKU</span><span lang="ko">성균관대학교 소프트웨어학과</span></h3>
+              <p><span lang="en">Student council member</span><span lang="ko">학생회</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Sep. – Oct. 2024</span><span lang="ko">2024. 09. – 10.</span></p>
+            <div>
+              <h3><a href="https://ell.skku.edu/">Efficient Learning Laboratory, SKKU</a></h3>
+              <p><span lang="en">Undergraduate researcher</span><span lang="ko">학부연구생</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Jul. 2023 – Aug. 2024</span><span lang="ko">2023. 07. – 2024. 08.</span></p>
+            <div>
+              <h3>Sungkyun Software Assistant (SOSD)</h3>
+              <p><span lang="en">Developer · Team lead from June to August 2024</span><span lang="ko">개발 · 2024년 6월부터 8월까지 팀장</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Apr. 2023 – Sep. 2024</span><span lang="ko">2023. 04. – 2024. 09.</span></p>
+            <div>
+              <h3><span lang="en">SCAR, SKKU Autonomous Driving Club</span><span lang="ko">성균관대학교 자율주행차 동아리 SCAR</span></h3>
+              <p><span lang="en">Member · President from September 2023 to March 2024</span><span lang="ko">동아리원 · 2023년 9월부터 2024년 3월까지 회장</span></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="honors">
+        <p class="eyebrow">Recognition</p>
+        <h2><span lang="en">Honors &amp; Awards</span><span lang="ko">수상 및 장학</span></h2>
+        <ul class="timeline">
+          <li>
+            <p class="date">2026 – 2028</p>
+            <div>
+              <h3><span lang="en">Graduate Excellence Scholarship</span><span lang="ko">新대학원우수장학금</span></h3>
+              <p><span lang="en">Highest Honors · Sungkyunkwan University</span><span lang="ko">최우수 · 성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Feb. 2026</span><span lang="ko">2026. 02.</span></p>
+            <div>
+              <h3><span lang="en">Graduated with Honors</span><span lang="ko">성균 우등 졸업자</span></h3>
+              <p><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Fall 2024, Spring 2025</span><span lang="ko">2024년 2학기, 2025년 1학기</span></p>
+            <div>
+              <h3>Dean’s List</h3>
+              <p><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Fall 2024, Spring 2025</span><span lang="ko">2024년 2학기, 2025년 1학기</span></p>
+            <div>
+              <h3><span lang="en">Academic Excellence Scholarship</span><span lang="ko">성적우수장학금</span></h3>
+              <p><span lang="en">Sungkyunkwan University</span><span lang="ko">우수 · 성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Dec. 2024</span><span lang="ko">2024. 12.</span></p>
+            <div>
+              <h3><span lang="en">Outstanding Student in Open Source Software Development</span><span lang="ko">오픈소스 SW 개발활동 우수학생</span></h3>
+              <p><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Dec. 2024</span><span lang="ko">2024. 12.</span></p>
+            <div>
+              <h3><span lang="en">Student Success Scholarship for Creativity</span><span lang="ko">학생성공 창의장학생</span></h3>
+              <p><span lang="en">Sungkyunkwan University</span><span lang="ko">성균관대학교</span></p>
+            </div>
+          </li>
+          <li>
+            <p class="date"><span lang="en">Sep. 2023</span><span lang="ko">2023. 09.</span></p>
+            <div>
+              <h3><a href="https://github.com/hsh200315/2023-1_SKKUTHON"><span lang="en">Grand Prize, 1st SKKUTHON</span><span lang="ko">제1회 스꾸톤 대상</span></a></h3>
+              <p><span lang="en">A food delivery app for people with visual impairments</span><span lang="ko">시각장애인을 위한 배달 앱</span></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <footer>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <a href="mailto:hsh200315@g.skku.edu">hsh200315@g.skku.edu</a>
+          <p>© 2026 SangHoon Han · <span lang="en">Design inspired by</span><span lang="ko">디자인 참고</span> <a href="https://www.gilhanpark.me/en">Gilhan Park</a></p>
+        </div>
+        <a class="back" href="#top"><span lang="en">Back to top</span><span lang="ko">맨 위로</span><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="groupsplat" aria-labelledby="paper-heading">
+    <div class="dialog-body">
+      <button type="button" class="close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <p class="eyebrow">AAAI 2027</p>
+      <h2 id="paper-heading">Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation</h2>
+      <p><span lang="en">The same object can receive different labels as the camera moves. Group-Splat assigns each Gaussian to a learned prototype and encourages Gaussians along the same viewing ray to agree. This reduces feature mixing when rendering a view.</span><span lang="ko">카메라의 시점이 바뀌면 같은 물체에도 서로 다른 레이블이 부여될 수 있습니다. Group-Splat은 각 가우시안을 학습된 대표 벡터에 할당하고, 같은 광선 위의 가우시안들이 동일한 그룹에 속하도록 유도해 렌더링 과정에서 서로 다른 특징이 섞이는 현상을 줄입니다.</span></p>
+      <div class="links resources">
+            <a href="https://arxiv.org/abs/2612.41358"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.41358"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>PDF</a>
+            <a href="https://github.com/GilhanPark/AAAI2027_Group_Splat"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+            <a href="https://youtu.be/GBLGTg3MNr0"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg><span lang="en">Video Demo</span><span lang="ko">데모 영상</span></a>
+          </div>
+      <figure>
+        <img src="images/group-splat.png" alt="Inconsistent 2D labels and feature mixing along a ray" width="1216" height="1109" loading="lazy">
+        <figcaption><a href="https://arxiv.org/html/2612.41358v1#S1.F1"><span lang="en">Figure 1, Park et al. · Group-Splat</span><span lang="ko">Group-Splat 논문 그림 1</span></a></figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <dialog id="skkuthon" aria-labelledby="app-heading">
+    <div class="dialog-body">
+      <button type="button" class="close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <p class="eyebrow">SKKUTHON 2023 · <span lang="en">Grand Prize</span><span lang="ko">대상</span></p>
+      <h2 id="app-heading"><span lang="en">Accessible Food Delivery for People with Visual Impairments</span><span lang="ko">시각장애인을 위한 배달 주문 앱</span></h2>
+      <p><span lang="en">Our team won the grand prize at the first SKKUTHON. We designed a high-contrast chat interface for ordering food by voice. The app reads out information, summarizes recent reviews and supports both quick payment and payment by phone.</span><span lang="ko">제1회 스꾸톤에서 대상을 받은 팀 프로젝트입니다. 음성으로 음식을 주문할 수 있도록 고대비 채팅 화면을 설계했습니다. 화면 내용 읽어 주기, 최근 리뷰 요약, 간편결제와 전화결제를 지원합니다.</span></p>
+      <div class="links"><a href="https://github.com/hsh200315/2023-1_SKKUTHON"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a></div>
+    </div>
+  </dialog>
 </body>
 </html>
