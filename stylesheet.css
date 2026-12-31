@@ -6,6 +6,22 @@
   src: url("fonts/manrope-latin.woff2") format("woff2");
 }
 
+/* Load the full font only when an edit introduces a new Hangul syllable. */
+@font-face {
+  font-family: "Homepage Hangul";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/hangul-core.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+3130-318F, U+321C, U+A960-A97F, U+AC00-D7FF;
+}
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/pretendard-variable.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
+}
+
 :root {
   color-scheme: light;
   --canvas: #f8f6f2;
@@ -60,11 +76,18 @@ body {
     linear-gradient(180deg, var(--panel), transparent 95%), var(--canvas);
   background-attachment: fixed;
   color: var(--copy);
-  font: 400 16px/1.8 Manrope, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 400 16px/1.8 Manrope, "Homepage Hangul", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   letter-spacing: -.012em;
   overflow-wrap: anywhere;
 }
-html:lang(ko) body { word-break: keep-all; }
+html:lang(ko) body { word-break: keep-all; letter-spacing: -.018em; font-weight: 430; }
+html:lang(ko) h1 { letter-spacing: -.035em; }
+html:lang(ko) h2 { font-weight: 750; letter-spacing: -.03em; }
+html:lang(ko) :is(.counts a, .show, .present) { letter-spacing: 0; }
+html:lang(ko) .show { font-size: 12px; font-weight: 700; }
+html:lang(ko) .intro { font-size: clamp(15px, 1.25vw, 17px); }
+html:lang(ko) :is(.news p, .timeline h3 + p, .project > p) { font-size: 15px; }
+html:lang(ko) :is(.intro p, .summary, h2, h3) { text-wrap: balance; }
 html:lang(en) [lang="ko"], html:lang(ko) [lang="en"],
 [hidden], html:not(.js) .interactive, .short { display: none !important; }
 h1, h2, h3, p, ul, figure { margin: 0; }
